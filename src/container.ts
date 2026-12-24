@@ -151,7 +151,12 @@ export async function buildGetTeamTasksController() {
     AppDataSource.getRepository(TaskEntity)
   );
 
-  const service = new GetTeamTasksService(repo);
+  const teamRepo = new TypeOrmTeamRepository(
+    AppDataSource.getRepository(TeamEntity),
+    AppDataSource.getRepository(UserTeamEntity)
+  );
+
+  const service = new GetTeamTasksService(repo, teamRepo);
 
   return new GetTeamTasksController(service);
 }
@@ -161,7 +166,12 @@ export async function buildCreateTaskController() {
     AppDataSource.getRepository(TaskEntity)
   );
 
-  const service = new CreateTaskService(repo);
+  const teamRepo = new TypeOrmTeamRepository(
+    AppDataSource.getRepository(TeamEntity),
+    AppDataSource.getRepository(UserTeamEntity)
+  );
+
+  const service = new CreateTaskService(repo, teamRepo);
 
   return new CreateTaskController(service);
 }
@@ -171,7 +181,12 @@ export async function buildUpdateTaskController() {
     AppDataSource.getRepository(TaskEntity)
   );
 
-  const service = new UpdateTaskService(repo);
+  const teamRepo = new TypeOrmTeamRepository(
+    AppDataSource.getRepository(TeamEntity),
+    AppDataSource.getRepository(UserTeamEntity)
+  );
+
+  const service = new UpdateTaskService(repo, teamRepo);
 
   return new UpdateTaskController(service);
 }
@@ -181,7 +196,12 @@ export async function buildDeleteTaskController() {
     AppDataSource.getRepository(TaskEntity)
   );
 
-  const service = new (await import("./application/use-cases/DeleteTaskService")).DeleteTaskService(repo);
+  const teamRepo = new TypeOrmTeamRepository(
+    AppDataSource.getRepository(TeamEntity),
+    AppDataSource.getRepository(UserTeamEntity)
+  );
+
+  const service = new (await import("./application/use-cases/DeleteTaskService")).DeleteTaskService(repo, teamRepo);
 
   return new (await import("./infrastructure/http/controllers/DeleteTaskController")).DeleteTaskController(service);
 }
@@ -191,7 +211,12 @@ export async function buildReorderTasksController() {
     AppDataSource.getRepository(TaskEntity)
   );
 
-  const service = new (await import("./application/use-cases/ReorderTasksService")).ReorderTasksService(repo);
+  const teamRepo = new TypeOrmTeamRepository(
+    AppDataSource.getRepository(TeamEntity),
+    AppDataSource.getRepository(UserTeamEntity)
+  );
+
+  const service = new (await import("./application/use-cases/ReorderTasksService")).ReorderTasksService(repo, teamRepo);
 
   return new (await import("./infrastructure/http/controllers/ReorderTasksController")).ReorderTasksController(service);
 }

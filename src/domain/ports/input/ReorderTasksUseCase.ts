@@ -5,5 +5,5 @@ export interface ReorderItem {
 }
 
 export interface ReorderTasksUseCase {
-  execute(teamUUID: string, items: ReorderItem[]): Promise<void>;
+  execute(teamUUID: string, userUUID: string, items: ReorderItem[]): Promise<void>;
 }

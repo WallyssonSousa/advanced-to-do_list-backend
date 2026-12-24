@@ -12,8 +12,16 @@ export class ChangePasswordService implements ChangePasswordUseCase {
 
     const user = await this.userRepository.findByEmail(input.email);
 
-    if (!user) {
-      throw new Error("Usuário não encontrado");
+    const passwordMatch = user
+      ? await bcrypt.compare(input.currentPassword, user.getPassword())
+      : false;
+
+    if (!user || !passwordMatch) {
+      throw new Error("Credenciais inválidas");
+    }
+
+    if (input.newPassword.length < 6) {
+      throw new Error("A nova senha deve ter pelo menos 6 caracteres");
     }
 
     const hashedPassword = await bcrypt.hash(input.newPassword, 10);

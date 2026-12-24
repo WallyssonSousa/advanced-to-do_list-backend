@@ -1,5 +1,6 @@
 export interface CreateTaskInput {
   teamUUID: string;
+  userUUID: string;
   title: string;
   description?: string;
   tag?: string;

@@ -1,5 +1,5 @@
 import { Task } from "../../entities/Task";
 
 export interface GetTeamTasksUseCase {
-  execute(teamUUID: string): Promise<Task[]>;
+  execute(teamUUID: string, userUUID: string): Promise<Task[]>;
 }

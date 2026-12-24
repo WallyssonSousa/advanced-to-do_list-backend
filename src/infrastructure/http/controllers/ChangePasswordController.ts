@@ -8,12 +8,23 @@ export class ChangePasswordController {
   ) {}
 
   async handle(req: Request, res: Response): Promise<Response> {
-    const { email, newPassword } = req.body;
+    const { email, currentPassword, newPassword } = req.body ?? {};
 
-    await this.useCase.execute({ email, newPassword });
+    if (![email, currentPassword, newPassword].every((v) => typeof v === "string" && v)) {
+      return res.status(400).json({
+        message: "Informe e-mail, senha atual e nova senha"
+      });
+    }
 
-    return res.json({
-      message: "Senha atualizada com sucesso"
-    });
+    try {
+      await this.useCase.execute({ email, currentPassword, newPassword });
+
+      return res.json({
+        message: "Senha atualizada com sucesso"
+      });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Unknown error";
+      return res.status(400).json({ message });
+    }
   }
 }

@@ -1,9 +1,13 @@
 import 'dotenv/config';
 
+if (!process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET não configurado');
+}
+
 export const env = {
   port: Number(process.env.PORT) || 3000,
 
-  jwtSecret: process.env.JWT_SECRET || 'change_me',
+  jwtSecret: process.env.JWT_SECRET,
 
   db: {
     host: process.env.DB_HOST || 'localhost',
@@ -14,5 +18,6 @@ export const env = {
   },
 
   credentialsApiUrl: process.env.CREDENTIALS_API_URL || "",
+  credentialsApiKey: process.env.CREDENTIALS_API_KEY || "",
   projectId: process.env.PROJECT_ID || ""
 };

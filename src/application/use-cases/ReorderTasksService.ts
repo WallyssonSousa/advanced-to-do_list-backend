@@ -1,10 +1,17 @@
 import { ReorderTasksUseCase, ReorderItem } from "../../domain/ports/input/ReorderTasksUseCase";
 import { TaskRepositoryPort } from "../../domain/ports/output/TaskRepositoryPort";
+import { TeamRepositoryPort } from "../../domain/ports/output/TeamRepositoryPort";
+import { assertTeamMember } from "../utils/assertTeamMember";
 
 export class ReorderTasksService implements ReorderTasksUseCase {
-  constructor(private readonly taskRepository: TaskRepositoryPort) {}
+  constructor(
+    private readonly taskRepository: TaskRepositoryPort,
+    private readonly teamRepository: TeamRepositoryPort
+  ) {}
 
-  async execute(teamUUID: string, items: ReorderItem[]): Promise<void> {
+  async execute(teamUUID: string, userUUID: string, items: ReorderItem[]): Promise<void> {
+    await assertTeamMember(this.teamRepository, userUUID, teamUUID);
+
     // update each task with provided status/position
     for (const it of items) {
       const existing = await this.taskRepository.findByUUID(it.uuid);

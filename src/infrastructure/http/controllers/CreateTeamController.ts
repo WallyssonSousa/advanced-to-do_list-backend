@@ -1,4 +1,5 @@
-import { Request, Response } from "express";
+import { Response } from "express";
+import { AuthRequest } from "../middleware/authMiddleware";
 import { CreateTeamUseCase } from "@/domain/ports/input/CreateTeamUseCase";
 
 export class CreateTeamController {  
@@ -6,10 +7,10 @@ export class CreateTeamController {
         private readonly createTeamUseCase: CreateTeamUseCase
     ){}
 
-    async handle(req: Request, res: Response): Promise<Response>{
+    async handle(req: AuthRequest, res: Response): Promise<Response>{
         const { name, description } = req.body;
         
-        const userUUID =  req.body.userUUID;
+        const userUUID = req.user!.uuid;
 
         await this.createTeamUseCase.execute({
             name, 
