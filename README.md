@@ -1,83 +1,52 @@
-# 📝 Task Manager API
+# Task Manager: API
 
-Backend da **Plataforma de Gestão de Tarefas (To-Do App Avançado)**.
+API for managing tasks in teams, built with hexagonal architecture.
 
-Este projeto tem como objetivo fornecer uma API robusta para gerenciamento de tarefas pessoais e colaborativas, focada em produtividade, organização e escalabilidade. A aplicação foi pensada para evoluir como um produto SaaS, permitindo integração com outros serviços e crescimento modular.
+Front end: [advanced_to-do_list-frontend](https://github.com/WallyssonSousa/advanced_to-do_list-frontend)
 
-A API será responsável por toda a lógica de negócio, incluindo autenticação de usuários, gerenciamento de tarefas, organização por listas e tags, colaboração entre usuários e integrações externas.
+## Features
 
----
+- Sign-up with a temporary password sent by email
+- JWT login and password change on first access
+- Teams: create, edit, list members and leave
+- Tasks with status, priority, tag, assignee and manual ordering
 
-## 🎯 Objetivo do Projeto
+## Tech stack
 
-Criar um backend escalável e bem estruturado para uma plataforma de tarefas que permita:
+Node.js · TypeScript · Express · PostgreSQL · TypeORM · Pino
 
-- Organização eficiente de tarefas
-- Colaboração entre usuários
-- Acompanhamento de produtividade
-- Integrações com serviços externos
-- Evolução contínua de funcionalidades
+## Getting started
 
----
+Requires Node.js and PostgreSQL. Create a `.env` file:
 
-## 🚀 Principais Funcionalidades (em desenvolvimento)
-
-- Cadastro e autenticação de usuários
-- Criação, edição e exclusão de tarefas
-- Organização por listas, tags e prioridades
-- Definição de prazos e tarefas recorrentes
-- Compartilhamento de listas
-- Comentários e anexos em tarefas
-- Integração com Google Calendar
-- Estatísticas de produtividade
-
----
-
-## 🛠️ Tecnologias
-
-🧑‍💻 Node.js, Express.js, TypeScript, Postgres
-
----
-
-## 📂 Arquitetura
-
-```
-src/
- ├── domain/                # Núcleo da aplicação (independente de frameworks)
- │    ├── entities/         # Entidades de negócio (Task, User, List, Tag)
- │    ├── value_objects/    # Objetos de valor (Email, Priority, Deadline)
- │    ├── repositories/     # Interfaces de repositórios (contratos)
- │    └── services/         # Regras de negócio puras (ex.: validações)
- │
- ├── application/           # Casos de uso (orquestram regras de negócio)
- │    ├── use_cases/        # Ex.: CreateTask, ShareList, AddComment
- │    └── dto/              # Data Transfer Objects (entrada/saída dos casos de uso)
- │
- ├── infrastructure/        # Implementações técnicas
- │    ├── persistence/      # Repositórios concretos (ORM, SQL, NoSQL)
- │    ├── external/         # Integrações (Google Calendar, Email, Storage)
- │    └── config/           # Configurações (DB, autenticação, env)
- │
- ├── interfaces/            # Adaptadores de entrada/saída
- │    ├── controllers/      # REST/GraphQL controllers
- │    ├── routes/           # Definição de endpoints
- │    └── presenters/       # Transformação de dados para resposta (DTO → JSON)
- │
- └── shared/                # Utilitários comuns
-      ├── exceptions/       # Erros customizados
-      ├── utils/            # Helpers
-      └── middleware/       # Autenticação, logging, etc.
-
+```bash
+PORT=3090
+JWT_SECRET=
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
+CREDENTIALS_API_URL=   # send-credentials endpoint of the mailer service
+CREDENTIALS_API_KEY=   # API_KEY of the mailer service
+PROJECT_ID=            # project registered in the mailer service
 ```
 
----
+```bash
+npm install
+npm run migration:run
+npm run dev
+```
 
-## 📌 Status
+Request examples are in [docs](docs/tasks_api_examples.md).
 
-🚧 Projeto em desenvolvimento
+## Technical decisions
 
----
+- **Hexagonal architecture.** Use cases depend on ports, so Express and TypeORM stay at the edges.
+- **One class per use case.** Each action is easy to find and change on its own.
+- **Email as a separate service.** Credentials are sent by [credential_mailer_microservice](https://github.com/WallyssonSousa/credential_mailer_microservice), which other systems can reuse.
+- **Team membership checked in the use case.** Only members can read or change a team's tasks, whatever the entry point.
 
-## 👨‍💻 Autor
+## Status
 
-**Wallysson Oliveira**
+In progress. Next: automated tests.
